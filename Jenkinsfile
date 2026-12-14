@@ -39,19 +39,19 @@ pipeline {
             steps {
                 echo 'Performing SonarQube analysis...'
 
-                withSonarQubeEnv('SonarQube-Local') {
+                withSonarQubeEnv(
+                    installationName: 'SonarQube-Local',
+                    credentialsId: 'devopscie2-sonar-token'
+                ) {
                     bat '''
                         @echo off
-                        setlocal
 
                         if not defined SONAR_AUTH_TOKEN (
-                            echo ERROR: SonarQube token was not injected by Jenkins.
+                            echo ERROR: SonarQube token is missing.
                             exit /b 1
                         )
 
-                        set "SONAR_TOKEN=%SONAR_AUTH_TOKEN%"
-
-                        call mvn sonar:sonar -Dsonar.scanner.skipJreProvisioning=true
+                        call mvn sonar:sonar -Dsonar.token=%SONAR_AUTH_TOKEN% -Dsonar.scanner.skipJreProvisioning=true
                     '''
                 }
             }
