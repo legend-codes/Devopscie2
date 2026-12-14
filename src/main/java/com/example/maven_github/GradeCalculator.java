@@ -27,6 +27,8 @@ public class GradeCalculator {
         double a = 20;
         double b = 5;
 
+        int unusedNumber = 100;
+
         System.out.println("Addition: " + add(a, b));
         System.out.println("Subtraction: " + subtract(a, b));
         System.out.println("Multiplication: " + multiply(a, b));
