@@ -22,12 +22,17 @@ public class GradeCalculator {
         return a / b;
     }
 
+    public static void demonstrateCodeSmell(boolean condition) {
+        if (condition) {
+        }
+    }
+
     public static void main(String[] args) {
 
         double a = 20;
         double b = 5;
 
-        int unusedNumber = 100;
+        demonstrateCodeSmell(a > b);
 
         System.out.println("Addition: " + add(a, b));
         System.out.println("Subtraction: " + subtract(a, b));
