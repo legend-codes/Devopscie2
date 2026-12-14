@@ -3,6 +3,10 @@ pipeline {
 
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     tools {
         jdk 'JDK 25'
         maven 'Maven-3'
@@ -12,6 +16,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
+                echo 'Checking out source code from GitHub...'
                 checkout scm
             }
         }
@@ -35,7 +40,19 @@ pipeline {
                 echo 'Performing SonarQube analysis...'
 
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar -Dsonar.scanner.skipJreProvisioning=true'
+                    bat '''
+                        @echo off
+                        setlocal
+
+                        if not defined SONAR_AUTH_TOKEN (
+                            echo ERROR: SonarQube token was not injected by Jenkins.
+                            exit /b 1
+                        )
+
+                        set "SONAR_TOKEN=%SONAR_AUTH_TOKEN%"
+
+                        call mvn sonar:sonar -Dsonar.scanner.skipJreProvisioning=true
+                    '''
                 }
             }
         }
